@@ -1,0 +1,60 @@
+{
+	"X3DSConnection": {
+		"agent_id": "bd81d9c6-1ad2-4eeb-bb47-fffad78450ab",
+		"agent_credentials": "Q88,5.t%-o/'(Frue@mmB#Eu",
+		"x3DSspace_url": "https://r1132103529756-us1-space.3dexperience.3ds.com/enovia",
+		"x3DPass_url": "https://r1132103529756-us1-space.3dexperience.3ds.com",
+		"clientId": "vertex3d",
+		"tenantid": "R1132103529756",
+		"security_context": "ctx::VPLMProjectLeader.Company Name.Common Space"
+	},
+	"vertexConnection": {
+		"vertexPLMIntegrationServiceURL": "https://plm-vertexplm.platdev.vertexvis.io",
+		"proxyAddress": {
+			"hostname": "",
+			"port": 80,
+			"username": "",
+			"password": ""
+		},
+		"authorizationKey": "2MEL44a98Ippa01k7DwrK2Aav7czEl280ymg7VnwtZ3crq3G",
+		"socketReadWriteTimeoutInSeconds": 600
+	},
+	"structureGeneration": {
+		"createSceneFor": "Top",
+		"vertexWorkspaceURN": "",
+		"createEmptyProductPlaceholder": true,
+		"createRemoteObjectPlaceholder": true,
+		"suppliedIdProductFormat": "$to_upper(${title})-test83",
+		"suppliedIdProductRevisionFormat": "$to_upper(${title})-test84",
+		"productDisplayNameFormat": "${title}",
+		"productRevisionDisplayNameFormat": "$to_upper(${name}/${title})-${revision}",
+		"useRevisionIteration": true,
+		"forceLatestReleased": false,
+		"propertyKeys": [
+			"title",
+			"state",
+			"name",
+			"modified",
+			"id",
+			"revision",
+			"owner"
+		],
+		"nativeFormat":"CATPart",
+		"ruleConvertor":"3DEXPERIENCE",
+		"ruleSourceType":"Part"
+	},
+	"clientControl": {
+		"logFileLocation": ".\\VertexLogs\\New\\${title}_$format_datetime(HH-mm-ss).log",
+		"output_Dirpath": "C:\\Users\\balaj\\ExchangeFiles\\"
+	},
+	"processControl": {
+    "useDryRunService": false,
+    "allowDownloadFailure": false,
+    "allowJobFailure": false
+  },  
+  "dryRunServiceConfig": {
+    "serviceDelayMs": 0
+  }
+	
+	
+}

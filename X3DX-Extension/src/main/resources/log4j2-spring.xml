@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="5">
+    <Properties>
+        <Property name="LOG_PATTERN">%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n</Property>
+        <Property name="LOG_DIR">${sys:catalina.base}/logs</Property>
+        <Property name="MAX_BACKUP">10</Property>
+    </Properties>
+
+    <Appenders>
+        <!-- Console Appender -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+        </Console>
+
+        <!-- Routing Appender for Dynamic File Names -->
+        <Routing name="DynamicRoutingAppender">
+            <Routes pattern="$${ctx:logFileName}">
+                <Route>
+                    <RollingFile name="DynamicFile"
+                                 fileName="${LOG_DIR}/$${ctx:logFileName}.log"
+                                 filePattern="${LOG_DIR}/$${ctx:logFileName}.%d{yyyy-MM-dd}_%i.log.gz">
+                        <PatternLayout pattern="${LOG_PATTERN}"/>
+                        <Policies>
+                            <SizeBasedTriggeringPolicy size="10MB"/>
+                        </Policies>
+                        <DefaultRolloverStrategy max="${MAX_BACKUP}"/>
+                    </RollingFile>
+                </Route>
+            </Routes>
+        </Routing>
+    </Appenders>
+
+    <Loggers>
+        <!-- Logger for your package -->
+        <Logger name="ext.vertexvis" level="debug" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="DynamicRoutingAppender"/>
+        </Logger>
+
+        <!-- Root Logger -->
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+        </Root>
+    </Loggers>
+</Configuration>
